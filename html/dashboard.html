@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html> 
+    <!-- <div id = "physics-container"></div> -->
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width = device-width, inital-scale = 1.0">
+        <title>The Ultimate Website</title>
+        <link rel = "stylesheet" href = "../css/global.css">
+        <link rel = "icon" type = "image/png" href = "green-omega-symbol.png">
+                <!-- Connects to Google Fonts -->
+        <link rel="preconnect" href="https://googleapis.com">
+        <link rel="preconnect" href="https://gstatic.com" crossorigin>
+        <script src = "https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
+        <script type = "module" src = "../js/global.js" defer></script><!--"defer" might be redunant because of the event listener in the script-->
+        <script src = "../js/physics.js" defer></script>
+        <script type="module" src="../js/auth.js"></script>
+        <script src="https://unpkg.com/glsl-canvas-js/dist/umd/glsl-canvas.min.js"></script>
+        <!-- Loads the Inter font weights (Regular 400 and Bold 700) -->
+        <link href="https://googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    </head>
+    <!-- <header id = "navbar"> -->
+    </header>
+    <!--
+    The design of the dashboard should be like this: 
+    button to get back to the utility website i guess?
+    all of the previous UI sent home
+    addable widgets 
+    which includes : i guess an object/container that will be supplied using methods? based on the logic I already have from the alread made utilites though I don't really see the pint
+    what I want to add now :
+    A timer bar that counts down including a user specifed and defualt format : YY:MM:DD
+    that is also represented by percentages and also a visual bar or circle around the container that is its size 
+    
+    -->
+    <body><!--Background in this context--> 
+        <!-- <canvas id = "shader-background" class = "glsl-canvas"></canvas> -->
+        <!--Cool Shader backgrounds-->
+        <main> 
+            <!--Left Widget-->
+            <!-- <div id = "left-widget-aboutme" class = "draggable-widget">
+                <div class = "widget-header"><img src = "../sprites/dragger.png" width = "20px" height = "20px"> My Dogs - Drag me!</div>
+                <div class = "widget-content"> 
+                    <p>Dusty & Buster make me happy!</p> 
+                    <img src ="" alt ="Dusty" class = "widget-img">
+                    <img src ="" alt ="Buster" class = "widget-img">
+                </div>
+            </div>
+            <div id = "center-content">This is where most of the content will be contained with occasoinal sidebars -->
+
+        </main>
+    </body>
+        <!--This will be for the widget movment-->
+    <!-- <script>
+        makeElementDraggable(document.getElementById("left-widget-aboutme"));
+        makeElementDraggable(document.getElementById("right-widget"));
+
+        function makeElementDraggable(element) {
+            if (!element) return;
+            const header = element.querySelector(".widget-header");
+            const dragHandle = header ? header : element;
+            let startX = 0, startY = 0;
+            let initialLeft = 0, initialTop = 0;
+            dragHandle.addEventListener('mousedown', dragMouseDown);
+            function dragMouseDown(e) {
+                e.preventDefault();
+                startX = e.clientX;
+                startY = e.clientY;
+                initialLeft = element.offsetLeft;
+                initialTop = element.offsetTop;
+                element.style.right = "auto";
+                element.style.left = initialLeft + "px";
+                element.style.top = initialTop + "px";
+                document.addEventListener('mousemove', elementDrag);
+                document.addEventListener('mouseup', closeDragElement);
+            }
+            function elementDrag(e) {
+                e.preventDefault();
+                const deltaX = e.clientX - startX;
+                const deltaY = e.clientY - startY;
+                element.style.left = (initialLeft + deltaX) + "px";
+                element.style.top = (initialTop + deltaY) + "px";
+            }
+            function closeDragElement() {
+                document.removeEventListener('mousemove', elementDrag);
+                document.removeEventListener('mouseup', closeDragElement);
+            }// after years of work it WORKSSSS yipeeeeee
+        }    
+    </script>  -->
+</html>

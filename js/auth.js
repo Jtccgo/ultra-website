@@ -23,12 +23,13 @@ const form = document.getElementById("auth-form");
 const email = document.getElementById("username-email");
 const password = document.getElementById("password");
 const contin = document.getElementById("auth-continue");
-const signUp = document.getElementById("switch").querySelector("a");
+let signUp = document.getElementById("change-link");
 const userSwitch = document.getElementById("switch");
 const vfCode = document.getElementById("vf-code");
 const errorTxt = document.getElementById("err-txt");
 const passwordContainer = document.getElementById("password-container");
 const vfContainer = document.getElementById("vf-code-container");
+const actionText = document.getElementById("action-text");
 
 let userTypeLogin = true;
 let authUsePassword = true;
@@ -103,9 +104,11 @@ signUp.addEventListener("click", (e) => {
     e.preventDefault();
     userTypeLogin = !userTypeLogin;
     if (userTypeLogin) {
-        userSwitch.innerHTML = `New user? <a href = "">Sign up<a>`;
+        userSwitch.innerHTML = `New user? <a href = "" id = "change-link">Sign up</a>`;
+        signUp = document.getElementById("change-link");
     } else {
-        userSwitch.innerHTML = `Already a user? <a href = "">Log In<a>`;
+        userSwitch.innerHTML = `Already a user? <a href = "" id = "change-link">Log In</a>`;
+        signUp = document.getElementById("change-link");
     }
     password.value = "";
     vfCode.value = "";
@@ -125,7 +128,7 @@ function checkPassword(pass) {
     return validPassword.test(pass.trim());
 }
 
-function checkValue(value) {
+function checkValue(value) {//To be renewed when code verification is implemented
     return false;//just for now
 }
 

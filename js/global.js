@@ -186,7 +186,6 @@ function authUI() {
             display.width = 30;
             display.src = user.photoURL || defaultProfileImage;
             display.title = user.displayName || user.email || "Signed in";//should change this with css when hover so that its morea utomatic and bigger
-
             display.addEventListener("click", (e) => {
                 e.stopPropagation();//so that way it doesn't make any unitended action
                 dropdown.classList.toggle("hidden");
