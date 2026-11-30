@@ -36,13 +36,17 @@ class WidgetContainer {
             setInterval(update, 1000);
         },
         countdown(widget, config) {
-            
+            const target = new Date(config.date).getTime();
+            widget.innerHTML = `
+            <h3>${config.title || "Countdown"}</h3>
+            <p class = "countdown">...</p>`;
+            t
         },
         custom(widget, config) {
 
         },
         inpText(widget, config) {
-
+            ijijiiijiijjijijijiiijijij 
         }
     }
 
