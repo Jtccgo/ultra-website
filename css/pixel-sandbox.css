@@ -1,0 +1,58 @@
+#sandbox-toolbar {
+    display: flex;
+    flex-wrap: wrap;/*Wraps around*/
+    gap:12px;/*So the UI isn't clumped together though I think I might just add cells not sure*/
+    align-items:center;
+    justify-content:center;
+    margin: 20px 0;/*20 px top and bottom 0 left and right*/
+    background: #ffffff;
+    padding:12px 20px;
+    border-radius:8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.tool-btn {
+    padding:8px 16px;
+    border: 1px solid #ccc;/*thickness type and color*/
+    border-radius: 6px;
+    background: #f9f9f9;
+    cursor: pointer;
+    font-weight:600;
+}
+.tool-btn.active {/*Applies to elements that have both classes*/
+    background: var(--dark-bg);
+    color: #ffffff;
+    border-color: var(--dark-bg);
+}
+#color-picker {
+    border: none;
+    width: 35px;
+    height:35px;
+    cursor: pointer;
+    background:none;
+}
+#clear-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight:600;
+}
+#canvas-container {
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+#pixel-canvas {
+    width: 480px;
+    height: 480px;
+    aspect-ratio: 1/1;
+    border: 2px solid #333;
+    background-color: #ffffff;
+    /*so it doesnt have a weird blur*/
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: url('sprites/pencil.png') 64 64, crosshair;
+}
