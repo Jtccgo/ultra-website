@@ -22,7 +22,7 @@ main{
     font-family: var(--main-font);
     padding: 40px 30px;
     width:100vw;
-    height:100vw;
+    height:100vh;
     display: flex;
     justify-content: center;
     position: relative;

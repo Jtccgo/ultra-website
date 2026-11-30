@@ -12,25 +12,51 @@
     --primary-font-color: #7FFFD4;
     --dark-font-color: #c66384;
     --bg-main: #0A0A0C;/*Obsidian Black*/
-    --bg-surface: #141418;/*Dark carbon slate*/
+    --bg-sf: #141418;/*Dark carbon slate*/
     --border-subtle: #26262E;
     --accent-primary: #FFD60A;/*Cyber Yellow*/
     --accent-hover: #FFE642;
     --text-main: #F4F4F6;/*Off-white*/
-    --text-muted: #8E8E9A;
+    --text-muted: #8E8E9A;/*change names they suck :(*/
 }
 #intro {
     color: var(--dark-font-color);
     font-family: var(--main-font);
 }
 main{
-    background-color: var(--primary-bg);
+    background-color: var(--bg-main);
     color: var(--dark-font-color);
     font-family: var(--main-font);
-    padding: 40px 30px;
+    /*padding: 40px 30px;*/
     width:100vw;
-    height:100vw;
+    height:100vh;
     display: flex;
     justify-content: center;
     position: relative;
+    align-items: center;
+}
+#center-content {
+    background-color:var(--bg-sf);
+    padding: 25px;
+    border-radius:12px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    overflow-y:auto;
+    /*margin: 10px;/*Eventually have to make this more robust so that it looks good on most stuff*/
+    width: 95vw;
+    height:90vh;
+    scroll-behavior:smooth;
+}
+.glass-container {/*This is trying to be based of Apple's design*/
+    --glass-sf: var(--bg-sf);
+    background: color-mix(in srgb, var(--glass-sf) 25%, transparent);
+    backdrop-filter: blur(20px) saturate(165%);/*blurs content behind so it looks similar to Apple's containers*/
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    border-radius: 24px;
+    border: 1px solid color-mix(in srgb, var(--glass-sf) 50%, var(--border-subtle));
+    box-shadow: 0 14px 36px rgba(0,0,0,0.25), inset 0 1px 0 var(--border-subtle);
+} 
+.widget {
+    
 }

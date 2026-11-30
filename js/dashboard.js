@@ -4,8 +4,10 @@ class Widget{
         this.id = id;
         this.width = width;
         this.height = height;
-        this.info = info;//rounded corners additionall stuff like styling and background color
+        this.config = config;//rounded corners additionall stuff like styling and background color
         this.widget = document.createElement("div");
+        this.widget.id = id;
+        this.widget.className = "glass-card widget";
     }
     addContent(html) {
         widget.addInnerHtmlEnd(html);
@@ -18,19 +20,28 @@ class Widget{
         this.widget.height = height + "px";
     }//preferably set an event listener for this wigets widget container to re-alter
 }
-
+ 
 class WidgetContainer {
     widgetRegister = {
-        clock(config) {
+        clock(widget, config) {//eventually want to see a dynamic clock face and easy settings
+             widget.innerHTML = `
+             <h3>${config.title || "Clock"}</h3>
+             <p class = "time">--:--:--</p>
+            `//cant use id since there can be multiple possible instances of this
+            const time = widget.querySelector(".time");
+            const update = () => {
+                time.textContent = new Date().toLocaleString([], { timeZone: config.timeZone});//instead of using the called timezone here it can be automatically set in config when called from input by the user or automatically
+            };
+            update();
+            setInterval(update, 1000);
+        },
+        countdown(widget, config) {
             
         },
-        countdown(config) {
+        custom(widget, config) {
 
         },
-        custom(config) {
-
-        },
-        inpText(config) {
+        inpText(widget, config) {
 
         }
     }
