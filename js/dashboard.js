@@ -1,114 +1,132 @@
-
+let holding = false;
+let iX = 0;
+let iY = 0;
+let DRAGGING_TOLERANCE = 3;
 class Widget{
-    constructor(id, type, config) {//rounded corners ecetera 
-        this.id = id;
-        this.width = config.width || 240;
-        this.height = config.height || 160;
-        this.config = config;//rounded corners additionall stuff like styling and background color
-        this.widget = document.createElement("div");
-        this.widget.id = id;
-        this.widget.className = "glass-card widget";
-    }
-    addContent(html) {
-        widget.addInnerHtmlEnd(html);
-    }
-    resetContent(html) {
-        this.widget.innerHTML = html;
-    }
-    resize(height, width) {//handling for "x" which means keep same size and reject <=0 values
-        this.widget.width = width + "px";
-        this.widget.height = height + "px";
-    }//preferably set an event listener for this wigets widget container to re-alter
-}
- 
-class WidgetContainer {
-    widgetRegister = {
-        clock(widget, config) {//eventually want to see a dynamic clock face and easy settings
-             widget.innerHTML = `
-             <h3>${config.title || "Clock"}</h3>
-             <p class = "time">--:--:--</p>
-            `//cant use id since there can be multiple possible instances of this
-            const time = widget.querySelector(".time");
-            const update = () => {
-                time.textContent = new Date().toLocaleString([], { timeZone: config.timeZone});//instead of using the called timezone here it can be automatically set in config when called from input by the user or automatically
-            };
-            update();
-            setInterval(update, 1000);
-        },
-        countdown(widget, config) {
-            const target = new Date(config.date).getTime();
-            widget.innerHTML = `
-            <h3>${config.title || "Countdown"}</h3>
-            <p class = "countdown">...</p>`;
-            const countdown = widget.querySelector(".countdown");
-            const update = () => {
-                const residual = Math.max(0, target - Date.now());//The following BIG numbers are represented in milliseconds 
-                const days = Math.floor(residual/86400000);
-                const hours = Math.floor((residual % 86400000)/3600000);
-                const minutes = Math.floor((residual % 36000000) /60000);
-                const seconds = Math.floor((residual % 60000)/1000);
-                countdown.textContent = `${days}days ${hours}hours ${minutes}minutes ${seconds}seconds`;
-            };
-            update();
-            setInterval(update, 1000);
-        },
-        custom(widget, config) {
-            /*To be installed later*/
-        },
-        inpText(widget, config) {
-            /*To be installed later*/  
+    /** 
+     * @param {HTMLDivElement} div 
+     * @param {Object} [config] 
+     */
+    constructor(div,config = {}) {
+        this.holding = false;
+        this.div = div;
+        this.config = config;
+        if(Object.hasOwn(config, "template")) {
+            Widget.setTemplate(this, config.template);
+        }
+        if(Object.hasOwn(config, "css")) {
+            Widget.setStyle(this);
+        }
+        if(Object.hasOwn(config, "widgetContainer")) {
+            this.widgetContainer = config.widgetContainer;
+            this.widgetContainer.add(this);
+        } else {
+            Widget.makeDraggable(this);
         }
     }
-
-    constructor(element ,gap = 16){//gap is in pixels element is where the widget container will be at
-        this.element = element;
-        this.gap = gap;
-
+    static addToPage(widget) {
+        document.body.appendChild(widget.div);
     }
+    /**
+     * 
+     * @param {Widget} widget 
+     * @param {Object} template 
+     */
+    static setTemplate(widget, template) {
+        switch(template) {
+            case "clock":
+                if(document.getElementsByClassName("time").length === 0) setInterval(update, 1000);//checks if any others exist
+                widget.div.innerHTML = `
+                <div class = "day"></div>
+                <br>
+                <div class = "time"></div>`;
 
-    deploy(widget) {//coordinates and widget object | Need to make case sensitivity so it wont break and make the features more robust
-        const ele = widget.widget;
-        const thing = this.widgetRegister[widget.type];
-        if (typeof thing === "function") {
-            thing(widget, widget.config);
+                let dayDate = "MM/DD/YYYY";
+                let timeDate = "HH:MM:SS";
+
+                function updateDay() {
+                    const time = new Date();
+                    dayDate = `${time.getFullYear()}/${String(time.getMonth() + 1).padStart(2, '0')}/${String(time.getDate()).padStart(2, '0')}`;//have to add one because the months are zero-indexed
+                    Array.from(document.getElementsByClassName("day")).forEach(element => {
+                        element.innerHTML = dayDate;
+                    });
+                }
+                function updateTime() {
+                    const time = new Date();
+                    const hours = String(time.getHours()).padStart(2, '0');
+                    const minutes = String(time.getMinutes()).padStart(2, '0');
+                    const seconds = String(time.getSeconds()).padStart(2, "0");
+                    timeDate =  `${hours}:${minutes}:${seconds}`;
+                    Array.from(document.getElementsByClassName("time")).forEach(element => {
+                        element.innerHTML = timeDate
+                    });
+                }
+                function update() {
+                    updateTime();
+                    updateDay();
+                }
+                update();//immediately updates so that the clock doesn't lag
+                break;
+            case "countdown"://To be implemented
+                break;
+            case "todo"://to be implemented
+                break;
+
+            case "journal"://To be implmented
+                break;
+
         }
-        ele.style.position = "absolute";
-        ele.style.left = widget.x + "px";
-        ele.style.top = widget.y + "px";
-        ele.style.margin = "16px";
-        this.element.appendChild(ele);
-        this.reAlter();
     }
-    reAlter() {//when widget is added or removes organizes the rwos and stuff over again 
-        this.element.style.position = "relative";
-        this.element.style.gap = this.gap + "px";
+    static setStyle(widget) {
+        widget.div.style.cssText += widget.config.css;
     }
-}
-document.addEventListener("DOMContentLoaded", () => {
-    const centerContent = document.getElementById("center-content");
-    const wContainer = new WidgetContainer(centerContent, 16);
-    wContainer.reAlter();
-    document.querySelectorAll("[data-widget-type]").forEach((src) => {
-        src.setAttribute("draggable", "true");
-        src.addEventListener("dragstart", (e) => {
-            e.dataTransfer.setData("text/plain", src.dataset.widgetType);
+    /**
+     * 
+     * @param {Widget} widget 
+     */
+    static makeDraggable(widget) {
+        const div = widget.div;
+        div.style.position = "absolute";//so that way the space left behind when using the method translate doesn't interfere with anything
+        div.addEventListener("pointerdown", (e) => {
+            widget.holding = true;
+            iX = e.clientX;
+            iY = e.clientY;
+            div.setPointerCapture(e.pointerId);//makes it so that the dragging of the mouse doesn't lose the box
         });
-    });
-    centerContent.addEventListener("dragover", (e) => {
-        e.preventDefault();
-    });
-    centerContent.addEventListener("drop", (e) => {
-        e.preventDefault();
-        const type = e.dataTransfer.getData("text/plain");//gets info 
-        const rect = centerContent.getBoundingClientRect();
-        const xCoord = Math.max(0, Math.round(e.clientX - rect.left + centerContent.scrollLeft));
-        const yCoord = Math.max(0, Math.round(e.clientY - rect.top + centerContent.scrollTop));
-        const id = `${type}-${Date.now()}`;
-        const config = type === "countdown" ? {title: "Countdown", date: Date.now() + 86400000 * 3} : {title: type};
-        const widget = new Widget(id, type, config);
-        widget.x = xCoord;//I think this is where it might be breaking paritally
-        widget.y = yCoord;
-        wContainer.deploy(widget);
-    });
+        div.addEventListener('pointermove', (e) => {
+            if(!widget.holding) return;
+            const dX = Math.max(Math.abs(e.clientX - iX) - DRAGGING_TOLERANCE, 0) * Math.sign(e.clientX - iX);
+            const dY = Math.max(Math.abs(e.clientY - iY) - DRAGGING_TOLERANCE, 0) * Math.sign(e.clientY - iY);
+            iX = e.clientX;
+            iY = e.clientY;
+            move(dX, dY);
+        })
+        div.addEventListener('pointerup', (e) => {
+            widget.holding = false;
+            div.releasePointerCapture(e.pointerId);
+        });
+        function move(x, y) {
+            div.style.transform =  `translate(${parseFloat(div.getBoundingClientRect().left) - parseFloat(div.style.left) + x}px,  
+            ${parseFloat(div.getBoundingClientRect().top) - parseFloat(div.style.top) + y}px)`;//have to set the inline style left and top or use js
+        }
+    }
+}
+class WidgetContainer{
+    constructor(container,config) {
+        this.container = container;
+        this.config = config;
+    }
+}
+const widget = new Widget(document.createElement("div"), {
+    template: "clock",
+    css: `
+    background-color: #1e1e1e;
+    color: white;
+    padding: 16px;
+    border-radius: 10px;
+    user-select: none;
+    touch-action: none;
 
-})
+    `
+});
+Widget.addToPage(widget);
