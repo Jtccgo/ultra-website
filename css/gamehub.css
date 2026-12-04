@@ -22,6 +22,7 @@
     justify-items: center;
     gap:16px;
     align-content: start;
+    overflow-y:auto;
     min-height: auto;/*very useful for relative sizing of the game container to its cell*/
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
 }
