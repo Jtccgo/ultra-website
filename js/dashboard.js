@@ -2,6 +2,9 @@ let holding = false;
 let iX = 0;
 let iY = 0;
 let DRAGGING_TOLERANCE = 3;
+let currentX;
+let currentY; 
+
 class Widget{
     /** 
      * @param {HTMLDivElement} div 
@@ -25,7 +28,7 @@ class Widget{
         }
     }
     static addToPage(widget) {
-        document.body.appendChild(widget.div);
+        document.querySelector("main").appendChild(widget.div);
     }
     /**
      * 
@@ -92,22 +95,23 @@ class Widget{
             iX = e.clientX;
             iY = e.clientY;
             div.setPointerCapture(e.pointerId);//makes it so that the dragging of the mouse doesn't lose the box
+            currentX = div.getBoundingClientRect().left;
+            currentY = div.getBoundingClientRect().top;
         });
         div.addEventListener('pointermove', (e) => {
             if(!widget.holding) return;
             const dX = Math.max(Math.abs(e.clientX - iX) - DRAGGING_TOLERANCE, 0) * Math.sign(e.clientX - iX);
             const dY = Math.max(Math.abs(e.clientY - iY) - DRAGGING_TOLERANCE, 0) * Math.sign(e.clientY - iY);
-            iX = e.clientX;
-            iY = e.clientY;
-            move(dX, dY);
+            
+            move(currentX + dX, currentY + dY);
         })
         div.addEventListener('pointerup', (e) => {
             widget.holding = false;
             div.releasePointerCapture(e.pointerId);
         });
         function move(x, y) {
-            div.style.transform =  `translate(${parseFloat(div.getBoundingClientRect().left) - parseFloat(div.style.left) + x}px,  
-            ${parseFloat(div.getBoundingClientRect().top) - parseFloat(div.style.top) + y}px)`;//have to set the inline style left and top or use js
+            div.style.transform =  `translate(${parseFloat(div.style.left) + x}px,  
+            ${parseFloat(div.style.top) + y}px)`;//have to set the inline style left and top or use js
         }
     }
 }
@@ -126,7 +130,8 @@ const widget = new Widget(document.createElement("div"), {
     border-radius: 10px;
     user-select: none;
     touch-action: none;
-
+    top:50px;
+    left:50px;
     `
 });
 Widget.addToPage(widget);
