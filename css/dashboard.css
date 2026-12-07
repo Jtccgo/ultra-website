@@ -18,6 +18,8 @@
     --accent-hover: #FFE642;
     --text-main: #F4F4F6;/*Off-white*/
     --text-muted: #8E8E9A;/*change names they suck :(*/
+    --blue-radial: rgb(70, 89, 255);
+    --sharp-orange-radial: rgb(255, 115, 0);
 }
 #intro {
     color: var(--dark-font-color);
@@ -33,7 +35,11 @@ main{
     display: flex;
     justify-content: center;
     position: relative;
-    align-items: center;
+    align-items: center; 
+    background-image: radial-gradient(
+        circle 100vw at 50% 100%, var(--accent-primary),
+        transparent 80%
+    );
 }
 #center-content {
     background-color:var(--bg-sf);
@@ -43,9 +49,9 @@ main{
     flex-direction: row;
     align-items: center;
     overflow-y:auto;
-    /*margin: 10px;/*Eventually have to make this more robust so that it looks good on most stuff*/
-    width: 95vw;
-    height:90vh;
+    margin: 10px;/*Eventually have to make this more robust so that it looks good on most stuff*/
+    width: 90%;
+    height:90%;
     scroll-behavior:smooth;
 }
 .glass-container {/*This is trying to be based of Apple's design*/
@@ -57,6 +63,49 @@ main{
     border: 1px solid color-mix(in srgb, var(--glass-sf) 50%, var(--border-subtle));
     box-shadow: 0 14px 36px rgba(0,0,0,0.25), inset 0 1px 0 var(--border-subtle);
 } 
-.widget {
+.widget{
+    color: var(--text-main);
+    cursor:grab;
+    border: 1px solid var(--border-subtle);
+}
+.select-border {
+    border: 1px solid var(--accent-primary);
+    box-shadow: 0 14px 36px var(--accent-primary), inset 0 1px 0 var(--accent-primary);
+}
+
+.circle-button {
+    /*Basic dimensions -> centering -> color and transition*/
+    position:relative;
+    width: 48px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    border:none;
+    box-shadow:none;
+    padding: 0;
+    cursor: pointer;
     
+    display: inline-flex;
+    align-items:center;
+    justify-content: center;
+
+    background-color: var(--accent-primary);
+    color: var(--bg-main);
+    transition:background-color 0.2s ease;
+}
+
+.circle-button:hover {
+    background-color: var(--accent-hover);
+}
+.circle-button svg {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.circle-button.is-open svg {
+    transform:rotate(45deg);
+}
+#button-group {
+    display: inline-flex;
+    position: absolute;
+    gap: 16px;
+    justify-content: center;
+    bottom: 10vh;
 }

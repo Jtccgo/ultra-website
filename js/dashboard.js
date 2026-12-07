@@ -4,7 +4,10 @@ let iY = 0;
 let DRAGGING_TOLERANCE = 3;
 let currentX;
 let currentY; 
-
+let dX = 0;
+let dY = 0;
+let ofX = 0;
+let ofY = 0;
 class Widget{
     /** 
      * @param {HTMLDivElement} div 
@@ -13,6 +16,7 @@ class Widget{
     constructor(div,config = {}) {
         this.holding = false;
         this.div = div;
+        this.div.classList.add("widget");
         this.config = config;
         if(Object.hasOwn(config, "template")) {
             Widget.setTemplate(this, config.template);
@@ -77,8 +81,7 @@ class Widget{
 
             case "journal"://To be implmented
                 break;
-
-        }
+        } 
     }
     static setStyle(widget) {
         widget.div.style.cssText += widget.config.css;
@@ -95,31 +98,61 @@ class Widget{
             iX = e.clientX;
             iY = e.clientY;
             div.setPointerCapture(e.pointerId);//makes it so that the dragging of the mouse doesn't lose the box
-            currentX = div.getBoundingClientRect().left;
-            currentY = div.getBoundingClientRect().top;
+            currentX = ofX;
+            currentY = ofY;
+
+            div.style.cursor = "grabbing";
+            div.classList.add("select-border");
         });
         div.addEventListener('pointermove', (e) => {
             if(!widget.holding) return;
-            const dX = Math.max(Math.abs(e.clientX - iX) - DRAGGING_TOLERANCE, 0) * Math.sign(e.clientX - iX);
-            const dY = Math.max(Math.abs(e.clientY - iY) - DRAGGING_TOLERANCE, 0) * Math.sign(e.clientY - iY);
+            dX = Math.max(Math.abs(e.clientX - iX) - DRAGGING_TOLERANCE, 0) * Math.sign(e.clientX - iX);
+            dY = Math.max(Math.abs(e.clientY - iY) - DRAGGING_TOLERANCE, 0) * Math.sign(e.clientY - iY);
             
             move(currentX + dX, currentY + dY);
-        })
+        });
         div.addEventListener('pointerup', (e) => {
+            ofX += dX;
+            ofY += dY;
+            dX = 0;
+            dY = 0;
             widget.holding = false;
             div.releasePointerCapture(e.pointerId);
+
+            div.style.cursor = "grab";
+            div.classList.remove("select-border");
         });
         function move(x, y) {
-            div.style.transform =  `translate(${parseFloat(div.style.left) + x}px,  
-            ${parseFloat(div.style.top) + y}px)`;//have to set the inline style left and top or use js
+            div.style.transform =  `translate(${x}px,  
+            ${y}px)`;//have to set the inline style left and top or use js
         }
     }
 }
 class WidgetContainer{
-    constructor(container,config) {
-        this.container = container;
+    constructor(container,config, widgetArray = {}) {
+        this.container = container;//adjust style to flex row and eventaully add option for column and also sections and enable saving for accounts
         this.config = config;
+        this.widgetArray = widgetArray || {};
     }
+    /**
+     * @param {Widget} widget
+     */
+    add(widget) {
+       //space out evenly
+       //lock in place according to coordinate system
+        //make a vertical rule by adding inline blue color background para or span
+    }
+    /**
+     * 
+     * @param {Widget} widget 
+     */
+    remove(widget) {
+
+    }
+    reflow() {// has the container maintain size while objectively placing the widgets based on their size
+
+    }
+
 }
 const widget = new Widget(document.createElement("div"), {
     template: "clock",
@@ -132,6 +165,9 @@ const widget = new Widget(document.createElement("div"), {
     touch-action: none;
     top:50px;
     left:50px;
+    width: 200px;
+    height: 150;
     `
 });
 Widget.addToPage(widget);
+widget.div.classList.add("glass-container")
