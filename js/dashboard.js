@@ -170,4 +170,4 @@ const widget = new Widget(document.createElement("div"), {
     `
 });
 Widget.addToPage(widget);
-widget.div.classList.add("glass-container")
+    widget.div.classList.add("glass-container"); 
