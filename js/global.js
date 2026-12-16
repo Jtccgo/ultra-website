@@ -38,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <a href = "../html/gamehub.html">Gamehub<img src = "../sprites/controller.png"></a>
                 <a href = "../html/aboutme.html">About the Author<img src = "../sprites/Author-20261026-115625-frame0.png"></a>
                 <a href = "../html/basicUtil.html">Basic Utilities</a>
+                <a href = "../html/dashboard.html">Dashboard</a>
                 <span id = "auth-display"><a href = "../html/signUp_login.html">Sign up or Log In</a><span>
             </nav> 
             `;
@@ -55,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <a href = "html/gamehub.html">Gamehub<img src = "sprites/controller.png"></a>
                 <a href = "html/aboutme.html">About the Author<img src = "sprites/Author-20261026-115625-frame0.png"></a>
                 <a href = "html/basicUtil.html">Basic Utilities</a>
+                <a href = "html/dashboard.html">Dashboard</a>
                 <span id = "auth-display"><a href = "html/signUp_login.html">Sign up or Log In</a><span>
             </nav>
             `;
@@ -72,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <a href = "../html/gamehub.html">Gamehub<img src = "../sprites/controller.png"></a>
                 <a href = "../html/aboutme.html">About the Author<img src = "../sprites/Author-20261026-115625-frame0.png"></a>
                 <a href = "../html/basicUtil.html">Basic Utilities</a>
+                <a href = "../html/dashboard.html">Dashboard</a>
                 <span id = "auth-display"><a href = "../html/signUp_login.html">Sign up or Log In</a></span>
 
             </nav>

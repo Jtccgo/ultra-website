@@ -129,30 +129,55 @@ class Widget{
     }
 }
 class WidgetContainer{
+    /**
+     * 
+     * @param {HTMLDivElement} container where the widgets will be stored
+     * @param {Object} config additional configurations
+     * @param {Array} widgetArray a list of the widgets inside
+     */
     constructor(container,config, widgetArray = {}) {
         this.container = container;//adjust style to flex row and eventaully add option for column and also sections and enable saving for accounts
         this.config = config;
-        this.widgetArray = widgetArray || {};
+        this.gap = config.gap || "16px";
+        this.widgetArray = widgetArray;
+        this.container.style.display = "grid";
+        this.container.style.flexDirection = "row";
+        this.container.style.flexWrap = "wrap";
+        this.container.style.gap = "16px";
     }
     /**
      * @param {Widget} widget
      */
-    add(widget) {
+    add(widget, x = -1, y = -1) {
+        //find the index based on where the widget is trying to be inserted.
+        
+        if(x == -1 || y == -1) {
+            this.container.appendChild(widget.div);
+            this.widgetArray.add(widget);
+        } else {
+            const index = findInsertion(x,y);
+            this.widgetArray.add(widget, index);
+            this.reflow();
+        }
        //space out evenly
        //lock in place according to coordinate system
         //make a vertical rule by adding inline blue color background para or span
+        function findInsertion(x, y) {
+            
+        }
     }
     /**
      * 
      * @param {Widget} widget 
      */
     remove(widget) {
-
+        this.container.removeChild(widget.div);
     }
     reflow() {// has the container maintain size while objectively placing the widgets based on their size
-
+        //baed on the array
+        this.widgetArray.forEach(w => this.remove(w));
+        this.widgetArray.forEach(w => this.add(w));
     }
-
 }
 const widget = new Widget(document.createElement("div"), {
     template: "clock",
@@ -171,3 +196,6 @@ const widget = new Widget(document.createElement("div"), {
 });
 Widget.addToPage(widget);
     widget.div.classList.add("glass-container"); 
+const center = document.getElementById("center-content");
+const wContainer = new WidgetContainer(center, {});
+wContainer.add(widget);

@@ -45,7 +45,6 @@ main{
     background-color:var(--bg-sf);
     padding: 25px;
     border-radius:12px;
-    display: flex;
     flex-direction: row;
     align-items: center;
     overflow-y:auto;
@@ -107,5 +106,10 @@ main{
     position: absolute;
     gap: 16px;
     justify-content: center;
-    bottom: 10vh;
+    bottom: 1%;
+    left:50%;
+    transform: translateX(-50%);/*neat trick to center*/
+}
+.is-open {/*used to signify that a button's internal components/settings are open*/
+
 }
