@@ -2,7 +2,7 @@
     margin:0;
     padding:0;
     box-sizing: border-box;
-    font-family: var(--main-font);
+    font-family: var(--text-main);
 }
 :root{
     --main-font: 'Inter', sans-Serif;
@@ -27,7 +27,7 @@
 }
 main{
     background-color: var(--bg-main);
-    color: var(--dark-font-color);
+    color: var(--text-main);
     font-family: var(--main-font);
     /*padding: 40px 30px;*/
     width:100vw;
@@ -134,4 +134,36 @@ main{
   position: relative;
   width: 100%;
   height: 100%;
+  box-sizing: content-box;
+  padding: 10px;
+}
+.popup {
+    position: absolute;
+    z-index: 2;
+    background-color: var(--accent-primary);
+}
+.popup-bar {
+    box-sizing: content-box;
+    padding:5px;
+    width: 100%;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--text-main);
+    border-bottom: 2px solid var(--bg-main);
+    background-color: var(--accent-primary);
+    justify-content: center;
+}
+#add-button-popup {
+    position-anchor: --add-widget-button;
+    bottom:anchor(top);
+    left:anchor(center);
+    transform: translate(-50%);
+    border-radius: 4px;
+}
+#add-widget-button {
+    anchor-name: --add-widget-button;
+}
+.hidden {
+    display: none;
 }
